@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check and decode Indian corporate and LLP identifiers, one line at a time or in batches of 500.">
+  <meta name="theme-color" content="#0e3029">
+  <title>CIN &amp; LLPIN Checker · Registry Desk</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#identifiers">Skip to the checker</a>
+  <header class="masthead">
+    <div class="wrap masthead-content">
+      <a class="brand" href="./" aria-label="Registry Desk home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Registry Desk</a>
+      <a class="masthead-link" href="#format">Format reference</a>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="intro">
+      <h1>CIN &amp; LLPIN checker</h1>
+      <p>Check Indian company and LLP identifiers in bulk. See what each code tells you and which entries need a correction.</p>
+    </div>
+
+    <div class="desk">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="panel-header">
+          <h2 id="input-title">Identifiers</h2>
+          <button type="button" class="quiet" id="examples">Try examples</button>
+        </div>
+        <form id="check-form" novalidate>
+          <label for="identifiers" class="field-label">Paste your CINs and LLPINs</label>
+          <p id="input-hint" class="field-hint">One per line. Up to 500 per check.</p>
+          <textarea id="identifiers" rows="10" placeholder="L17110MH1973PLC019786&#10;AAA-1234" spellcheck="false" autocapitalize="characters" autocomplete="off" aria-describedby="input-hint input-error"></textarea>
+          <div class="editor-meta"><span id="line-count">0 / 500 entries</span><button type="button" class="quiet" id="clear" disabled>Clear</button></div>
+          <p class="input-error" id="input-error" role="alert" hidden></p>
+          <button type="submit" class="button primary">Check identifiers</button>
+        </form>
+        <p class="privacy">Entries stay in your browser.</p>
+      </section>
+
+      <section class="panel output-panel" aria-labelledby="results-title">
+        <div class="panel-header">
+          <h2 id="results-title" tabindex="-1">Results</h2>
+          <button type="button" class="button secondary" id="export" hidden>Download CSV</button>
+        </div>
+        <div class="empty" id="empty">
+          <div class="empty-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3 id="empty-title">Ready to check</h3>
+          <p id="empty-detail">Paste a list or try the examples to see decoded identifiers and line-by-line corrections here.</p>
+        </div>
+        <div id="result-body" hidden>
+          <div class="summary" id="summary" aria-live="polite"></div>
+          <div class="result-tools" aria-label="Filter results">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter" type="button" data-filter="valid" aria-pressed="false">Valid format</button>
+            <button class="filter" type="button" data-filter="invalid" aria-pressed="false">Needs correction</button>
+          </div>
+          <p id="no-results" class="empty-filter" role="status" hidden>No entries match this filter.</p>
+          <div id="table-wrap" class="table-wrap">
+            <table role="table">
+              <caption class="visually-hidden">Decoded identifiers with the original input line number</caption>
+              <thead role="rowgroup">
+                <tr role="row"><th scope="col">Identifier</th><th scope="col">Status</th><th scope="col">Entity &amp; listing</th><th scope="col">State / UT</th><th scope="col">Year</th><th scope="col">Company type</th></tr>
+              </thead>
+              <tbody role="rowgroup" id="rows"></tbody>
+            </table>
+          </div>
+          <nav class="pagination" id="pagination" aria-label="Results pages" hidden>
+            <p id="page-label" aria-live="polite"></p>
+            <div>
+              <button type="button" class="button secondary" id="previous">Previous</button>
+              <button type="button" class="button secondary" id="next">Next</button>
+            </div>
+          </nav>
+        </div>
+      </section>
+    </div>
+
+    <details class="reference" id="format">
+      <summary>What the identifiers encode</summary>
+      <div class="reference-content">
+        <div>
+          <h3>Corporate Identity Number</h3>
+          <div class="segments" aria-label="Example CIN split into its six components">
+            <div><code>L</code><span>Listing</span></div>
+            <div><code>17110</code><span>Industry</span></div>
+            <div><code>MH</code><span>State / UT</span></div>
+            <div><code>1973</code><span>Year</span></div>
+            <div><code>PLC</code><span>Type</span></div>
+            <div><code>019786</code><span>Registration</span></div>
+          </div>
+          <p><a href="https://mospi.gov.in/sites/default/files/publication_reports/Instruction.pdf#page=4">CIN structure · Ministry of Statistics</a></p>
+        </div>
+        <div>
+          <h3>Limited Liability Partnership Identification Number</h3>
+          <p><code>AAA-1234</code> contains three letters, a hyphen, and four digits. State and incorporation year are not encoded. Listing status does not apply to an LLP in this checker.</p>
+          <p><a href="https://www.mca.gov.in/content/dam/mca/pdf/Revised-Filing-Steps-and-FAQs-of-Form-3-LLP-20230607.pdf#page=4">LLPIN example · Ministry of Corporate Affairs</a></p>
+        </div>
+      </div>
+    </details>
+    <p class="registry-note">This checks format and decodes visible fields. For official registration and current entity status, <a href="https://www.mca.gov.in/content/mca/global/en/mca/fo-llp-services/findCinFinalSingleCom.html">check the MCA register</a>.</p>
+  </main>
+  <footer class="wrap footer"><span>Registry Desk</span><span>Independent project</span></footer>
+</body>
+</html>

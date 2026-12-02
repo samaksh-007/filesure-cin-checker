@@ -1,0 +1,8 @@
+{
+  "name": "registry-desk",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test checker.test.js"
+  }
+}
